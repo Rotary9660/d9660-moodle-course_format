@@ -1,0 +1,21 @@
+{{!
+    @template format_rotary/activity_navigation
+    Responsive navigation between activities in a Rotary Learning course.
+}}
+<nav aria-label="{{#str}}activitynavigation, format_rotary{{/str}}" class="d-flex flex-column flex-sm-row flex-wrap gap-2 mt-4 mb-3">
+    {{#previous}}
+        <a class="btn btn-outline-primary text-wrap py-2" href="{{url}}" rel="prev">
+            <strong class="d-block">{{#str}}previousactivity, format_rotary{{/str}}</strong>{{name}}
+        </a>
+    {{/previous}}
+    {{#next}}
+        <a class="btn btn-primary text-wrap py-2" href="{{url}}" rel="next">
+            <strong class="d-block">{{#str}}nextactivity, format_rotary{{/str}}</strong>{{name}}
+        </a>
+    {{/next}}
+    {{^next}}
+        <a class="btn btn-primary text-wrap py-2 align-self-sm-center" href="{{courseurl}}">
+            {{#str}}returntocourse, format_rotary{{/str}}
+        </a>
+    {{/next}}
+</nav>

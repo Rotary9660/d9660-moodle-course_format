@@ -1,0 +1,28 @@
+{{!
+    @template format_rotary/course_tiles
+    Linked section tiles for the learner course overview.
+}}
+<div class="rotary-course-tiles">
+    {{#starturl}}
+        <a class="btn btn-primary rotary-course-tiles__start mb-3" href="{{starturl}}">{{startlabel}}</a>
+    {{/starturl}}
+    <ul class="rotary-course-tiles__list list-unstyled">
+        {{#sections}}
+            <li class="rotary-course-tiles__item position-relative">
+                <div class="rotary-course-tiles__banner" aria-hidden="true"></div>
+                <div class="rotary-course-tiles__body">
+                    <h2 class="rotary-course-tiles__title h5">
+                        <a class="stretched-link" href="{{url}}">{{title}}</a>
+                    </h2>
+                    {{#summary}}<p class="rotary-course-tiles__summary">{{summary}}</p>{{/summary}}
+                    {{#progress}}
+                        <div class="rotary-course-tiles__progress">
+                            <progress max="100" value="{{percent}}" aria-label="{{label}}"></progress>
+                            <span aria-hidden="true">{{percent}}%</span>
+                        </div>
+                    {{/progress}}
+                </div>
+            </li>
+        {{/sections}}
+    </ul>
+</div>

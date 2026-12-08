@@ -1,0 +1,81 @@
+.rotary-course-tiles {
+    container-type: inline-size;
+}
+
+.rotary-course-tiles__list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+.rotary-course-tiles__item {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    border: 1px solid var(--bs-border-color, #ced4da);
+    border-radius: .375rem;
+    background: var(--bs-body-bg, #fff);
+    overflow-wrap: anywhere;
+}
+
+.rotary-course-tiles__item:focus-within {
+    outline: 2px solid var(--bs-primary, #17458f);
+    outline-offset: 3px;
+}
+
+.rotary-course-tiles__banner {
+    height: clamp(2.25rem, 10cqw, 5rem);
+    border-block-start: .2rem solid #f7a81b;
+    border-radius: .325rem .325rem 0 0;
+    background: linear-gradient(135deg, #0067b1, #17458f 60%, #294f8e 60%);
+}
+
+.rotary-course-tiles__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: .5rem;
+    padding: .875rem 1rem 1rem;
+}
+
+.rotary-course-tiles__title,
+.rotary-course-tiles__summary {
+    margin: 0;
+}
+
+.rotary-course-tiles__title a {
+    color: var(--bs-primary, #17458f);
+    text-decoration: none;
+}
+
+.rotary-course-tiles__title a:hover {
+    text-decoration: underline;
+}
+
+.rotary-course-tiles__summary {
+    font-size: .95rem;
+    line-height: 1.45;
+}
+
+.rotary-course-tiles__progress {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    margin-block-start: auto;
+    padding-block-start: .375rem;
+    color: var(--bs-primary, #17458f);
+    font-size: .875rem;
+}
+
+.rotary-course-tiles__progress progress {
+    width: 100%;
+    min-width: 0;
+    height: .65rem;
+    accent-color: var(--bs-primary, #17458f);
+}
+
+@container (min-width: 38rem) {
+    .rotary-course-tiles__list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
